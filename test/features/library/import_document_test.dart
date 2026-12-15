@@ -28,13 +28,23 @@ void main() {
     batchSize: 2,
   );
 
-  const file = PickedFile(path: 'my_lease-2026.pdf', name: 'my_lease-2026.pdf', kind: DocumentKind.pdf);
+  const file = PickedFile(
+    path: 'my_lease-2026.pdf',
+    name: 'my_lease-2026.pdf',
+    kind: DocumentKind.pdf,
+  );
 
   test('reads, embeds in batches, indexes and saves the document', () async {
-    final import = make(FakeExtractor([
-      const PageText(page: 1, text: longPage),
-      const PageText(page: 2, text: 'Scanned signature page with enough words.', fromOcr: true),
-    ]));
+    final import = make(
+      FakeExtractor([
+        const PageText(page: 1, text: longPage),
+        const PageText(
+          page: 2,
+          text: 'Scanned signature page with enough words.',
+          fromOcr: true,
+        ),
+      ]),
+    );
     final events = await import(file).toList();
 
     final fractions = events.map((e) => e.fraction).toList();
@@ -52,20 +62,30 @@ void main() {
 
   test('a file with no text fails and leaves nothing behind', () async {
     final import = make(FakeExtractor(const [PageText(page: 1, text: '  ')]));
-    await expectLater(import(file).drain<void>(), throwsA(isA<ImportException>()));
+    await expectLater(
+      import(file).drain<void>(),
+      throwsA(isA<ImportException>()),
+    );
     expect(docs.docs, isEmpty);
     expect(docs.deleted, hasLength(1));
     expect(index.chunks, isEmpty);
   });
 
   test('an extraction error cleans up the copied file', () async {
-    final import = make(FakeExtractor(const [], error: const ImportException('locked')));
-    await expectLater(import(file).drain<void>(), throwsA(isA<ImportException>()));
+    final import = make(
+      FakeExtractor(const [], error: const ImportException('locked')),
+    );
+    await expectLater(
+      import(file).drain<void>(),
+      throwsA(isA<ImportException>()),
+    );
     expect(docs.deleted, hasLength(1));
   });
 
   test('DeleteDocument removes vectors and metadata', () async {
-    final events = await make(FakeExtractor(const [PageText(page: 1, text: longPage)]))(file).toList();
+    final events = await make(
+      FakeExtractor(const [PageText(page: 1, text: longPage)]),
+    )(file).toList();
     final id = events.last.document!.id;
     await DeleteDocument(docs, index)(id);
     expect(index.chunks, isEmpty);

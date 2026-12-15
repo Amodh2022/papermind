@@ -38,7 +38,8 @@ class AnswerStats extends Equatable {
   String get label {
     final parts = <String>[
       'search ${retrieval.inMilliseconds} ms',
-      if (firstToken != null) 'first word ${(firstToken!.inMilliseconds / 1000).toStringAsFixed(1)} s',
+      if (firstToken != null)
+        'first word ${(firstToken!.inMilliseconds / 1000).toStringAsFixed(1)} s',
       'total ${(total.inMilliseconds / 1000).toStringAsFixed(1)} s',
       if (backend != null) backend!,
     ];
@@ -107,7 +108,10 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
 
   final AskQuestion _ask;
 
-  Future<void> _onAsked(ChatQuestionAsked event, Emitter<ChatState> emit) async {
+  Future<void> _onAsked(
+    ChatQuestionAsked event,
+    Emitter<ChatState> emit,
+  ) async {
     final question = event.question.trim();
     if (question.isEmpty || state.answering) return;
 
@@ -127,18 +131,21 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
           case AnswerToken(:final text):
             put(turn.copyWith(answer: turn.answer + text));
           case AnswerDone():
-            put(turn.copyWith(
-              answer: turn.answer.trim(),
-              stats: AnswerStats(
-                retrieval: e.retrieval,
-                firstToken: e.firstToken,
-                total: e.total,
-                backend: e.backend,
+            put(
+              turn.copyWith(
+                answer: turn.answer.trim(),
+                stats: AnswerStats(
+                  retrieval: e.retrieval,
+                  firstToken: e.firstToken,
+                  total: e.total,
+                  backend: e.backend,
+                ),
               ),
-            ));
+            );
         }
       }
-      if (!turn.done) put(turn.copyWith(error: 'The model stopped without finishing.'));
+      if (!turn.done)
+        put(turn.copyWith(error: 'The model stopped without finishing.'));
     } catch (e) {
       put(turn.copyWith(error: 'Something went wrong: $e'));
     }

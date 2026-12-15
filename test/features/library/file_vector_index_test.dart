@@ -5,8 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:papermind/features/library/data/file_vector_index.dart';
 import 'package:papermind/features/library/domain/entities.dart';
 
-DocChunk chunk(String doc, int i) =>
-    DocChunk(id: '$doc#$i', documentId: doc, documentTitle: doc, page: i + 1, text: 'text $i');
+DocChunk chunk(String doc, int i) => DocChunk(
+  id: '$doc#$i',
+  documentId: doc,
+  documentTitle: doc,
+  page: i + 1,
+  text: 'text $i',
+);
 
 void main() {
   late Directory dir;
@@ -32,7 +37,10 @@ void main() {
   test('persists to disk and reloads', () async {
     await FileVectorIndex(dir, dimension: 2).add(
       [chunk('a', 0), chunk('b', 0)],
-      [Float32List.fromList([1, 0]), Float32List.fromList([0, 1])],
+      [
+        Float32List.fromList([1, 0]),
+        Float32List.fromList([0, 1]),
+      ],
     );
     final reopened = FileVectorIndex(dir, dimension: 2);
     expect(await reopened.count(), 2);
@@ -44,7 +52,11 @@ void main() {
     final index = FileVectorIndex(dir, dimension: 2);
     await index.add(
       [chunk('a', 0), chunk('b', 0), chunk('a', 1)],
-      [Float32List.fromList([1, 0]), Float32List.fromList([0, 1]), Float32List.fromList([1, 1])],
+      [
+        Float32List.fromList([1, 0]),
+        Float32List.fromList([0, 1]),
+        Float32List.fromList([1, 1]),
+      ],
     );
     await index.removeDocument('a');
     expect(await index.count(), 1);
@@ -55,12 +67,18 @@ void main() {
 
   test('rejects vectors and queries of the wrong size', () async {
     final index = FileVectorIndex(dir, dimension: 2);
-    expect(() => index.add([chunk('a', 0)], [Float32List(3)]), throwsArgumentError);
+    expect(
+      () => index.add([chunk('a', 0)], [Float32List(3)]),
+      throwsArgumentError,
+    );
     expect(() => index.add([chunk('a', 0)], []), throwsArgumentError);
     expect(() => index.search(Float32List(3)), throwsArgumentError);
   });
 
   test('empty index returns no hits', () async {
-    expect(await FileVectorIndex(dir, dimension: 2).search(Float32List(2)), isEmpty);
+    expect(
+      await FileVectorIndex(dir, dimension: 2).search(Float32List(2)),
+      isEmpty,
+    );
   });
 }

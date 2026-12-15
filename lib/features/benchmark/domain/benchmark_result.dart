@@ -19,7 +19,9 @@ class BenchmarkResult extends Equatable {
 
   factory BenchmarkResult.fromJson(Map<String, Object?> j) => BenchmarkResult(
     at: DateTime.parse(j['at']! as String),
-    device: DeviceProfile.fromMap((j['device'] as Map<Object?, Object?>?) ?? const {}),
+    device: DeviceProfile.fromMap(
+      (j['device'] as Map<Object?, Object?>?) ?? const {},
+    ),
     llm: j['llm']! as String,
     backend: j['backend']! as String,
     embedMsPerPassage: (j['embedMsPerPassage']! as num).toDouble(),
@@ -65,7 +67,8 @@ class BenchmarkResult extends Equatable {
 
   /// A table row for the README's benchmark section.
   String toMarkdownRow() {
-    String n(num? v, [int digits = 0]) => v == null ? 'n/a' : v.toStringAsFixed(digits);
+    String n(num? v, [int digits = 0]) =>
+        v == null ? 'n/a' : v.toStringAsFixed(digits);
     return '| ${device.displayName} | ${device.ramLabel} | $llm | $backend | '
         '${n(embedMsPerPassage, 1)} | ${n(searchMs, 2)} | ${n(loadMs)} | '
         '${n(firstTokenMs)} | ${n(chunksPerSecond, 1)} |';

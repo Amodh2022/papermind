@@ -24,7 +24,11 @@ final doc = Document(
   addedAt: DateTime(2026, 12, 15),
 );
 
-const file = PickedFile(path: '/tmp/lease.pdf', name: 'lease.pdf', kind: DocumentKind.pdf);
+const file = PickedFile(
+  path: '/tmp/lease.pdf',
+  name: 'lease.pdf',
+  kind: DocumentKind.pdf,
+);
 
 void main() {
   late MockRepo repo;
@@ -53,7 +57,9 @@ void main() {
     setUp: () => when(() => repo.all()).thenAnswer((_) async => [doc]),
     build: build,
     act: (b) => b.add(const LibraryStarted()),
-    expect: () => [LibraryState(status: LibraryStatus.ready, documents: [doc])],
+    expect: () => [
+      LibraryState(status: LibraryStatus.ready, documents: [doc]),
+    ],
   );
 
   blocTest<LibraryBloc, LibraryState>(
@@ -71,9 +77,17 @@ void main() {
     seed: () => const LibraryState(status: LibraryStatus.ready),
     act: (b) => b.add(const LibraryPickRequested()),
     expect: () => [
-      isA<LibraryState>().having((s) => s.job?.stage, 'stage', ImportStage.copying),
+      isA<LibraryState>().having(
+        (s) => s.job?.stage,
+        'stage',
+        ImportStage.copying,
+      ),
       isA<LibraryState>().having((s) => s.job?.fraction, 'fraction', 0.3),
-      isA<LibraryState>().having((s) => s.job?.stage, 'stage', ImportStage.done),
+      isA<LibraryState>().having(
+        (s) => s.job?.stage,
+        'stage',
+        ImportStage.done,
+      ),
       isA<LibraryState>().having((s) => s.documents, 'documents', [doc]),
       isA<LibraryState>()
           .having((s) => s.importing, 'importing', isFalse)
@@ -84,7 +98,9 @@ void main() {
   blocTest<LibraryBloc, LibraryState>(
     'reports a failed import without losing the library',
     setUp: () => when(() => importDocument(any())).thenAnswer(
-      (_) => Stream.error(const ImportException('This PDF is password protected.')),
+      (_) => Stream.error(
+        const ImportException('This PDF is password protected.'),
+      ),
     ),
     build: build,
     seed: () => LibraryState(status: LibraryStatus.ready, documents: [doc]),

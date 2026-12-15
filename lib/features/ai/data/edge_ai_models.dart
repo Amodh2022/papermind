@@ -18,7 +18,8 @@ abstract final class PaperMindCatalog {
       id: 'qwen3-0.6b',
       label: 'Qwen3 0.6B',
       sizeBytes: llms['qwen3-0.6b']!.file.sizeBytes,
-      blurb: 'Fast and small. Good for short factual answers on mid-range phones.',
+      blurb:
+          'Fast and small. Good for short factual answers on mid-range phones.',
     ),
     LlmOption(
       id: 'gemma4-e2b',
@@ -75,9 +76,9 @@ class EdgeAiModelManager implements ModelManager {
   }) async {
     // A file that is already on disk is not downloaded again: install()
     // checks it and makes it the active model, which is how switching works.
-    await FlutterEdgeAi.installModelFromCatalog(
-      _variant(id),
-    ).withProgress((p) => onProgress?.call(p)).install();
+    await FlutterEdgeAi.installModelFromCatalog(_variant(id))
+        .withProgress((p) => onProgress?.call(p))
+        .install();
     _onLlmChanged();
   }
 

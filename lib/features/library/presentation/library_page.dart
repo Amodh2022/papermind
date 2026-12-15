@@ -14,11 +14,15 @@ class LibraryPage extends StatelessWidget {
     return BlocListener<LibraryBloc, LibraryState>(
       listenWhen: (a, b) => b.message != null && a.message != b.message,
       listener: (context, state) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message!)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(state.message!)));
         context.read<LibraryBloc>().add(const LibraryMessageShown());
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Library'), actions: const [SettingsButton()]),
+        appBar: AppBar(
+          title: const Text('Library'),
+          actions: const [SettingsButton()],
+        ),
         floatingActionButton: const _AddButton(),
         body: BlocBuilder<LibraryBloc, LibraryState>(
           builder: (context, state) {
@@ -28,13 +32,18 @@ class LibraryPage extends StatelessWidget {
             final job = state.job;
             return CustomScrollView(
               slivers: [
-                if (job != null) SliverToBoxAdapter(child: ImportProgressCard(job: job)),
+                if (job != null)
+                  SliverToBoxAdapter(child: ImportProgressCard(job: job)),
                 if (state.documents.isEmpty && job == null)
-                  const SliverFillRemaining(hasScrollBody: false, child: _EmptyLibrary())
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: _EmptyLibrary(),
+                  )
                 else
                   SliverList.builder(
                     itemCount: state.documents.length,
-                    itemBuilder: (context, i) => DocumentTile(document: state.documents[i]),
+                    itemBuilder: (context, i) =>
+                        DocumentTile(document: state.documents[i]),
                   ),
                 const SliverToBoxAdapter(child: SizedBox(height: 96)),
               ],
@@ -104,7 +113,11 @@ class _EmptyLibrary extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.auto_stories_outlined, size: 72, color: theme.colorScheme.primary),
+          Icon(
+            Icons.auto_stories_outlined,
+            size: 72,
+            color: theme.colorScheme.primary,
+          ),
           const SizedBox(height: 16),
           Text('Your library is empty', style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
@@ -143,10 +156,17 @@ class ImportProgressCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(job.name, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(
+              job.name,
+              style: theme.textTheme.titleSmall,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             const SizedBox(height: 4),
             Text(
-              job.queued > 0 ? '${stageLabel(job.stage)} · ${job.queued} more queued' : stageLabel(job.stage),
+              job.queued > 0
+                  ? '${stageLabel(job.stage)} · ${job.queued} more queued'
+                  : stageLabel(job.stage),
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
@@ -178,10 +198,15 @@ class DocumentTile extends StatelessWidget {
         child: const Icon(Icons.delete_outline),
       ),
       confirmDismiss: (_) => _confirmDelete(context),
-      onDismissed: (_) => context.read<LibraryBloc>().add(LibraryDeleteRequested(d.id)),
+      onDismissed: (_) =>
+          context.read<LibraryBloc>().add(LibraryDeleteRequested(d.id)),
       child: ListTile(
         leading: CircleAvatar(
-          child: Icon(d.kind == DocumentKind.pdf ? Icons.picture_as_pdf_outlined : Icons.image_outlined),
+          child: Icon(
+            d.kind == DocumentKind.pdf
+                ? Icons.picture_as_pdf_outlined
+                : Icons.image_outlined,
+          ),
         ),
         title: Text(d.title, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text('$pages · ${d.chunkCount} passages$ocr'),
@@ -194,10 +219,18 @@ class DocumentTile extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Remove document?'),
-        content: Text('"${document.title}" and its index will be deleted from this phone.'),
+        content: Text(
+          '"${document.title}" and its index will be deleted from this phone.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Remove')),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Remove'),
+          ),
         ],
       ),
     );

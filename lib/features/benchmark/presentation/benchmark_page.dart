@@ -32,10 +32,15 @@ class BenchmarkPage extends StatelessWidget {
                   tooltip: 'Copy as Markdown',
                   icon: const Icon(Icons.copy_all_outlined),
                   onPressed: () async {
-                    await Clipboard.setData(ClipboardData(text: cubit.markdown()));
+                    await Clipboard.setData(
+                      ClipboardData(text: cubit.markdown()),
+                    );
                     if (context.mounted) {
-                      ScaffoldMessenger.of(context)
-                          .showSnackBar(const SnackBar(content: Text('Copied the results table')));
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Copied the results table'),
+                        ),
+                      );
                     }
                   },
                 ),
@@ -64,7 +69,10 @@ class BenchmarkPage extends StatelessWidget {
                 ),
               if (state.error != null) ...[
                 const SizedBox(height: 12),
-                Text(state.error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                Text(
+                  state.error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
               ],
               const SizedBox(height: 16),
               for (final r in state.runs) BenchmarkCard(result: r),
@@ -85,13 +93,19 @@ class BenchmarkCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final r = result;
-    String ms(num? v, [int d = 0]) => v == null ? 'n/a' : '${v.toStringAsFixed(d)} ms';
+    String ms(num? v, [int d = 0]) =>
+        v == null ? 'n/a' : '${v.toStringAsFixed(d)} ms';
     final rows = <(String, String)>[
       ('Embedding', '${ms(r.embedMsPerPassage, 1)} per passage'),
       ('Search (${r.searchCorpus ~/ 1000}k passages)', ms(r.searchMs, 2)),
       ('Model load', ms(r.loadMs)),
       ('First token', ms(r.firstTokenMs)),
-      ('Generation', r.chunksPerSecond == null ? 'n/a' : '≈ ${r.chunksPerSecond!.toStringAsFixed(1)} tokens/s'),
+      (
+        'Generation',
+        r.chunksPerSecond == null
+            ? 'n/a'
+            : '≈ ${r.chunksPerSecond!.toStringAsFixed(1)} tokens/s',
+      ),
     ];
     return Card.outlined(
       margin: const EdgeInsets.only(bottom: 12),
@@ -100,7 +114,10 @@ class BenchmarkCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${r.llm} on ${r.backend}', style: theme.textTheme.titleMedium),
+            Text(
+              '${r.llm} on ${r.backend}',
+              style: theme.textTheme.titleMedium,
+            ),
             Text(
               '${r.device.displayName} · ${r.device.ramLabel} · ${r.device.cpuCores} cores'
               '${r.device.thermalState == null ? '' : ' · thermal ${r.device.thermalState}'}',
@@ -113,7 +130,12 @@ class BenchmarkCard extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(child: Text(label)),
-                    Text(value, style: theme.textTheme.bodyMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                    Text(
+                      value,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
                   ],
                 ),
               ),

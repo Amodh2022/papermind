@@ -14,7 +14,8 @@ class SettingsSheet extends StatelessWidget {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (_) => BlocProvider.value(value: cubit, child: const SettingsSheet()),
+      builder: (_) =>
+          BlocProvider.value(value: cubit, child: const SettingsSheet()),
     );
   }
 
@@ -60,11 +61,21 @@ class SettingsSheet extends StatelessWidget {
                 const SizedBox(height: 8),
                 SegmentedButton<ComputeBackend>(
                   segments: const [
-                    ButtonSegment(value: ComputeBackend.gpu, label: Text('GPU'), icon: Icon(Icons.memory)),
-                    ButtonSegment(value: ComputeBackend.cpu, label: Text('CPU'), icon: Icon(Icons.developer_board)),
+                    ButtonSegment(
+                      value: ComputeBackend.gpu,
+                      label: Text('GPU'),
+                      icon: Icon(Icons.memory),
+                    ),
+                    ButtonSegment(
+                      value: ComputeBackend.cpu,
+                      label: Text('CPU'),
+                      icon: Icon(Icons.developer_board),
+                    ),
                   ],
                   selected: {state.settings.backend},
-                  onSelectionChanged: busy ? null : (s) => cubit.setBackend(s.first),
+                  onSelectionChanged: busy
+                      ? null
+                      : (s) => cubit.setBackend(s.first),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -73,7 +84,10 @@ class SettingsSheet extends StatelessWidget {
                 ),
                 if (state.error != null) ...[
                   const SizedBox(height: 8),
-                  Text(state.error!, style: TextStyle(color: theme.colorScheme.error)),
+                  Text(
+                    state.error!,
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
                 ],
               ],
             ),

@@ -4,11 +4,20 @@ import '../../features/ai/domain/ai_contracts.dart';
 import '../storage/json_file_store.dart';
 
 class AppSettings extends Equatable {
-  const AppSettings({required this.llmId, this.backend = ComputeBackend.gpu, this.setupDone = false});
+  const AppSettings({
+    required this.llmId,
+    this.backend = ComputeBackend.gpu,
+    this.setupDone = false,
+  });
 
-  factory AppSettings.fromJson(Map<String, Object?> json, {required String defaultLlmId}) => AppSettings(
+  factory AppSettings.fromJson(
+    Map<String, Object?> json, {
+    required String defaultLlmId,
+  }) => AppSettings(
     llmId: (json['llmId'] as String?) ?? defaultLlmId,
-    backend: ComputeBackend.values.asNameMap()[json['backend']] ?? ComputeBackend.gpu,
+    backend:
+        ComputeBackend.values.asNameMap()[json['backend']] ??
+        ComputeBackend.gpu,
     setupDone: (json['setupDone'] as bool?) ?? false,
   );
 
@@ -18,13 +27,21 @@ class AppSettings extends Equatable {
   /// True once both models were downloaded; the app opens on the library.
   final bool setupDone;
 
-  AppSettings copyWith({String? llmId, ComputeBackend? backend, bool? setupDone}) => AppSettings(
+  AppSettings copyWith({
+    String? llmId,
+    ComputeBackend? backend,
+    bool? setupDone,
+  }) => AppSettings(
     llmId: llmId ?? this.llmId,
     backend: backend ?? this.backend,
     setupDone: setupDone ?? this.setupDone,
   );
 
-  Map<String, Object?> toJson() => {'llmId': llmId, 'backend': backend.name, 'setupDone': setupDone};
+  Map<String, Object?> toJson() => {
+    'llmId': llmId,
+    'backend': backend.name,
+    'setupDone': setupDone,
+  };
 
   @override
   List<Object?> get props => [llmId, backend, setupDone];

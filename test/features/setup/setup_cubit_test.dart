@@ -24,17 +24,22 @@ void main() {
     dir = await Directory.systemTemp.createTemp('pm_setup');
     models = MockModels();
     when(() => models.llmOptions).thenReturn(options);
-    settings = SettingsRepository(JsonFileStore(File('${dir.path}/s.json')), defaultLlmId: 'small');
+    settings = SettingsRepository(
+      JsonFileStore(File('${dir.path}/s.json')),
+      defaultLlmId: 'small',
+    );
   });
   tearDown(() => dir.delete(recursive: true));
 
   blocTest<SetupCubit, SetupState>(
     'downloads the embedder, then the chosen model, and saves the choice',
     setUp: () {
-      when(() => models.installEmbedder(onProgress: any(named: 'onProgress'))).thenAnswer((i) async {
-        (i.namedArguments[#onProgress] as void Function(int))(50);
-      });
-      when(() => models.installLlm('big', onProgress: any(named: 'onProgress'))).thenAnswer((_) async {});
+      when(() => models.installEmbedder(onProgress: any(named: 'onProgress')))
+          .thenAnswer((i) async {
+            (i.namedArguments[#onProgress] as void Function(int))(50);
+          });
+      when(() => models.installLlm('big', onProgress: any(named: 'onProgress')))
+          .thenAnswer((_) async {});
     },
     build: () => SetupCubit(models: models, settings: settings),
     act: (c) async {
@@ -43,9 +48,17 @@ void main() {
     },
     expect: () => [
       isA<SetupState>().having((s) => s.selectedId, 'selected', 'big'),
-      isA<SetupState>().having((s) => s.phase, 'phase', SetupPhase.downloadingEmbedder),
+      isA<SetupState>().having(
+        (s) => s.phase,
+        'phase',
+        SetupPhase.downloadingEmbedder,
+      ),
       isA<SetupState>().having((s) => s.percent, 'percent', 50),
-      isA<SetupState>().having((s) => s.phase, 'phase', SetupPhase.downloadingLlm),
+      isA<SetupState>().having(
+        (s) => s.phase,
+        'phase',
+        SetupPhase.downloadingLlm,
+      ),
       isA<SetupState>().having((s) => s.phase, 'phase', SetupPhase.done),
     ],
     verify: (_) async {
@@ -59,8 +72,9 @@ void main() {
 
   blocTest<SetupCubit, SetupState>(
     'a failed download can be retried',
-    setUp: () => when(() => models.installEmbedder(onProgress: any(named: 'onProgress')))
-        .thenThrow(const SocketException('offline')),
+    setUp: () =>
+        when(() => models.installEmbedder(onProgress: any(named: 'onProgress')))
+            .thenThrow(const SocketException('offline')),
     build: () => SetupCubit(models: models, settings: settings),
     act: (c) => c.start(),
     expect: () => [

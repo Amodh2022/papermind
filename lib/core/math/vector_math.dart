@@ -48,7 +48,9 @@ abstract final class VectorMath {
 
   static double cosine(List<double> a, List<double> b) {
     if (a.length != b.length) {
-      throw ArgumentError('Vectors differ in length: ${a.length} vs ${b.length}');
+      throw ArgumentError(
+        'Vectors differ in length: ${a.length} vs ${b.length}',
+      );
     }
     var dot = 0.0, na = 0.0, nb = 0.0;
     for (var i = 0; i < a.length; i++) {

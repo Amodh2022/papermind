@@ -51,7 +51,9 @@ class BenchmarkRunner {
       'Context:\n[1] Rent of 28,000 rupees is due on the fifth day of each month by bank transfer.\n\n'
       'Question: When is rent due?\nAnswer:';
 
-  Future<BenchmarkResult> run({void Function(BenchmarkStep step)? onStep}) async {
+  Future<BenchmarkResult> run({
+    void Function(BenchmarkStep step)? onStep,
+  }) async {
     onStep?.call(BenchmarkStep.device);
     final device = await _native.deviceProfile();
 
@@ -59,7 +61,8 @@ class BenchmarkRunner {
     await _embedder.embedDocuments(samplePassages.take(1).toList()); // Warm up.
     final embedClock = _stopwatch()..start();
     await _embedder.embedDocuments(samplePassages);
-    final embedMs = embedClock.elapsedMicroseconds / 1000 / samplePassages.length;
+    final embedMs =
+        embedClock.elapsedMicroseconds / 1000 / samplePassages.length;
 
     onStep?.call(BenchmarkStep.search);
     final searchMs = await _searchOffThread(dimension, searchCorpus);
@@ -74,14 +77,19 @@ class BenchmarkRunner {
     final genClock = _stopwatch()..start();
     int? firstTokenMs;
     var chunks = 0;
-    await for (final token in _generator.generate(sampleQuestion, maxOutputTokens: 96)) {
+    await for (final token in _generator.generate(
+      sampleQuestion,
+      maxOutputTokens: 96,
+    )) {
       if (token.isEmpty) continue;
       firstTokenMs ??= genClock.elapsedMilliseconds;
       chunks++;
     }
     final totalMs = genClock.elapsedMilliseconds;
     final streamMs = firstTokenMs == null ? 0 : totalMs - firstTokenMs;
-    final chunksPerSecond = chunks > 1 && streamMs > 0 ? (chunks - 1) * 1000 / streamMs : null;
+    final chunksPerSecond = chunks > 1 && streamMs > 0
+        ? (chunks - 1) * 1000 / streamMs
+        : null;
 
     return BenchmarkResult(
       at: DateTime.now(),
@@ -121,7 +129,9 @@ class BenchmarkRunner {
     }
     final qs = [
       for (var q = 0; q < queries; q++)
-        VectorMath.normalize([for (var i = 0; i < dimension; i++) rnd.nextDouble() * 2 - 1]),
+        VectorMath.normalize([
+          for (var i = 0; i < dimension; i++) rnd.nextDouble() * 2 - 1,
+        ]),
     ];
     VectorMath.topRows(qs.first, matrix, 4); // Warm up.
     final clock = Stopwatch()..start();

@@ -35,7 +35,12 @@ class PlatformDocumentPicker implements DocumentPicker {
       var path = file.path;
       if (path == null) {
         await _tempDir.create(recursive: true);
-        final copy = File(p.join(_tempDir.path, '${DateTime.now().microsecondsSinceEpoch}_${file.name}'));
+        final copy = File(
+          p.join(
+            _tempDir.path,
+            '${DateTime.now().microsecondsSinceEpoch}_${file.name}',
+          ),
+        );
         await copy.writeAsBytes(await file.readAsBytes());
         path = copy.path;
       }
@@ -53,7 +58,8 @@ class PlatformDocumentPicker implements DocumentPicker {
     );
     if (shot == null) return null;
     final stamp = DateTime.now();
-    final name = 'Scan ${stamp.year}-${_two(stamp.month)}-${_two(stamp.day)} '
+    final name =
+        'Scan ${stamp.year}-${_two(stamp.month)}-${_two(stamp.day)} '
         '${_two(stamp.hour)}.${_two(stamp.minute)}.jpg';
     return PickedFile(path: shot.path, name: name, kind: DocumentKind.image);
   }

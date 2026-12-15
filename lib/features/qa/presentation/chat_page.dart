@@ -61,7 +61,8 @@ class _ChatPageState extends State<ChatPage> {
                   controller: _scroll,
                   padding: const EdgeInsets.all(16),
                   itemCount: state.turns.length,
-                  itemBuilder: (context, i) => ChatTurnView(turn: state.turns[i]),
+                  itemBuilder: (context, i) =>
+                      ChatTurnView(turn: state.turns[i]),
                 );
               },
             ),
@@ -94,7 +95,10 @@ class _ChatPageState extends State<ChatPage> {
                       tooltip: 'Ask',
                       onPressed: answering ? null : _send,
                       icon: answering
-                          ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                          ? const SizedBox.square(
+                              dimension: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : const Icon(Icons.arrow_upward),
                     ),
                   ],
@@ -120,9 +124,17 @@ class _ChatEmpty extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.forum_outlined, size: 64, color: theme.colorScheme.primary),
+            Icon(
+              Icons.forum_outlined,
+              size: 64,
+              color: theme.colorScheme.primary,
+            ),
             const SizedBox(height: 16),
-            Text('Ask anything about your documents', style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
+            Text(
+              'Ask anything about your documents',
+              style: theme.textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 8),
             Text(
               'Answers cite the page they came from. Try "When does my lease end?"',
@@ -159,7 +171,10 @@ class ChatTurnView extends StatelessWidget {
                 color: scheme.primaryContainer,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Text(turn.question, style: TextStyle(color: scheme.onPrimaryContainer)),
+              child: Text(
+                turn.question,
+                style: TextStyle(color: scheme.onPrimaryContainer),
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -168,9 +183,15 @@ class ChatTurnView extends StatelessWidget {
           else if (turn.answer.isEmpty)
             Row(
               children: [
-                const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+                const SizedBox.square(
+                  dimension: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
                 const SizedBox(width: 8),
-                Text(turn.sources.isEmpty ? 'Searching…' : 'Thinking…', style: theme.textTheme.bodySmall),
+                Text(
+                  turn.sources.isEmpty ? 'Searching…' : 'Thinking…',
+                  style: theme.textTheme.bodySmall,
+                ),
               ],
             )
           else
@@ -188,7 +209,12 @@ class ChatTurnView extends StatelessWidget {
           ],
           if (turn.stats != null) ...[
             const SizedBox(height: 6),
-            Text(turn.stats!.label, style: theme.textTheme.labelSmall?.copyWith(color: scheme.outline)),
+            Text(
+              turn.stats!.label,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: scheme.outline,
+              ),
+            ),
           ],
         ],
       ),
@@ -207,7 +233,10 @@ class SourceChip extends StatelessWidget {
     final c = source.chunk;
     return ActionChip(
       avatar: CircleAvatar(child: Text('$index')),
-      label: Text('${c.documentTitle} · p.${c.page}', overflow: TextOverflow.ellipsis),
+      label: Text(
+        '${c.documentTitle} · p.${c.page}',
+        overflow: TextOverflow.ellipsis,
+      ),
       onPressed: () => showModalBottomSheet<void>(
         context: context,
         showDragHandle: true,
@@ -219,9 +248,15 @@ class SourceChip extends StatelessWidget {
             controller: scroll,
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             children: [
-              Text('[$index] ${c.documentTitle}, page ${c.page}', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                '[$index] ${c.documentTitle}, page ${c.page}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 4),
-              Text('Match ${(source.score * 100).round()}%', style: Theme.of(context).textTheme.labelMedium),
+              Text(
+                'Match ${(source.score * 100).round()}%',
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
               const SizedBox(height: 12),
               SelectableText(c.text),
             ],

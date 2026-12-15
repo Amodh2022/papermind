@@ -5,7 +5,12 @@ import '../../../core/settings/app_settings.dart';
 import '../../ai/domain/ai_contracts.dart';
 
 class SettingsState extends Equatable {
-  const SettingsState({required this.settings, this.switchingTo, this.percent = 0, this.error});
+  const SettingsState({
+    required this.settings,
+    this.switchingTo,
+    this.percent = 0,
+    this.error,
+  });
 
   final AppSettings settings;
 
@@ -48,14 +53,29 @@ class SettingsCubit extends Cubit<SettingsState> {
     emit(SettingsState(settings: state.settings, switchingTo: id));
     try {
       await _generator.unload();
-      await _models.installLlm(id, onProgress: (p) {
-        if (!isClosed) emit(SettingsState(settings: state.settings, switchingTo: id, percent: p));
-      });
+      await _models.installLlm(
+        id,
+        onProgress: (p) {
+          if (!isClosed)
+            emit(
+              SettingsState(
+                settings: state.settings,
+                switchingTo: id,
+                percent: p,
+              ),
+            );
+        },
+      );
       final next = state.settings.copyWith(llmId: id);
       await _settings.save(next);
       emit(SettingsState(settings: next));
     } catch (e) {
-      emit(SettingsState(settings: state.settings, error: 'Could not switch model: $e'));
+      emit(
+        SettingsState(
+          settings: state.settings,
+          error: 'Could not switch model: $e',
+        ),
+      );
     }
   }
 }

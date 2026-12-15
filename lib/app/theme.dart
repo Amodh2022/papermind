@@ -9,7 +9,10 @@ abstract final class PaperMindTheme {
   );
 
   static ThemeData dark() => ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: _seed, brightness: Brightness.dark),
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: _seed,
+      brightness: Brightness.dark,
+    ),
     useMaterial3: true,
   );
 }

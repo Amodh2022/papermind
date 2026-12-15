@@ -14,9 +14,11 @@ import '../domain/library_contracts.dart';
 /// Reads PDFs with pdfrx (PDFium) and falls back to the platform's own OCR,
 /// ML Kit on Android and Vision on iOS, for scanned pages and photos.
 class DocumentTextExtractor implements TextExtractor {
-  DocumentTextExtractor({required NativeBridge native, required Directory tempDir})
-    : _native = native,
-      _tempDir = tempDir;
+  DocumentTextExtractor({
+    required NativeBridge native,
+    required Directory tempDir,
+  }) : _native = native,
+       _tempDir = tempDir;
 
   final NativeBridge _native;
   final Directory _tempDir;
@@ -40,7 +42,9 @@ class DocumentTextExtractor implements TextExtractor {
         try {
           text = await _native.recognizeText(path);
         } on NativeBridgeException catch (e) {
-          throw ImportException('Could not read text from this image (${e.message ?? e.code}).');
+          throw ImportException(
+            'Could not read text from this image (${e.message ?? e.code}).',
+          );
         }
         onPage?.call(1, 1);
         return [PageText(page: 1, text: text, fromOcr: true)];
@@ -83,7 +87,9 @@ class DocumentTextExtractor implements TextExtractor {
 
   Future<String> _ocrPage(PdfPage page, int number) async {
     final longest = math.max(page.width, page.height) * _ocrScale;
-    final scale = longest > _maxOcrPixels ? _ocrScale * _maxOcrPixels / longest : _ocrScale;
+    final scale = longest > _maxOcrPixels
+        ? _ocrScale * _maxOcrPixels / longest
+        : _ocrScale;
     final w = (page.width * scale).round();
     final h = (page.height * scale).round();
     final image = await page.render(
@@ -101,7 +107,12 @@ class DocumentTextExtractor implements TextExtractor {
       final height = image.height;
       final png = await Isolate.run(() => _encodePng(pixels, width, height));
       await _tempDir.create(recursive: true);
-      file = File(p.join(_tempDir.path, 'ocr_${DateTime.now().microsecondsSinceEpoch}_$number.png'));
+      file = File(
+        p.join(
+          _tempDir.path,
+          'ocr_${DateTime.now().microsecondsSinceEpoch}_$number.png',
+        ),
+      );
       await file.writeAsBytes(png);
     } finally {
       image.dispose();

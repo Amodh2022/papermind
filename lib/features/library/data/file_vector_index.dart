@@ -98,7 +98,9 @@ class FileVectorIndex implements VectorIndex {
   @override
   Future<void> add(List<DocChunk> chunks, List<Float32List> vectors) async {
     if (chunks.length != vectors.length) {
-      throw ArgumentError('${chunks.length} chunks but ${vectors.length} vectors');
+      throw ArgumentError(
+        '${chunks.length} chunks but ${vectors.length} vectors',
+      );
     }
     if (chunks.isEmpty) return;
     await _ensureLoaded();
@@ -107,7 +109,9 @@ class FileVectorIndex implements VectorIndex {
     var offset = _matrix.length;
     for (final v in vectors) {
       if (v.length != dimension) {
-        throw ArgumentError('Vector has ${v.length} values, expected $dimension');
+        throw ArgumentError(
+          'Vector has ${v.length} values, expected $dimension',
+        );
       }
       grown.setAll(offset, VectorMath.normalize(v));
       offset += dimension;
@@ -127,7 +131,12 @@ class FileVectorIndex implements VectorIndex {
     if (keep.length == _meta.length) return;
     final matrix = Float32List(keep.length * dimension);
     for (var j = 0; j < keep.length; j++) {
-      matrix.setRange(j * dimension, (j + 1) * dimension, _matrix, keep[j] * dimension);
+      matrix.setRange(
+        j * dimension,
+        (j + 1) * dimension,
+        _matrix,
+        keep[j] * dimension,
+      );
     }
     _matrix = matrix;
     _meta = [for (final i in keep) _meta[i]];
@@ -138,12 +147,15 @@ class FileVectorIndex implements VectorIndex {
   Future<List<ScoredChunk>> search(Float32List query, {int k = 4}) async {
     await _ensureLoaded();
     if (query.length != dimension) {
-      throw ArgumentError('Query has ${query.length} values, expected $dimension');
+      throw ArgumentError(
+        'Query has ${query.length} values, expected $dimension',
+      );
     }
     if (_meta.isEmpty) return const [];
     final q = VectorMath.normalize(query);
     return [
-      for (final r in VectorMath.topRows(q, _matrix, k)) ScoredChunk(_meta[r.item], r.score),
+      for (final r in VectorMath.topRows(q, _matrix, k))
+        ScoredChunk(_meta[r.item], r.score),
     ];
   }
 }

@@ -4,19 +4,35 @@ import 'package:papermind/features/library/domain/text_chunker.dart';
 
 void main() {
   group('TextChunker', () {
-    test('normalize collapses whitespace and rejoins hyphenated line breaks', () {
-      expect(TextChunker.normalize('Termi-\nnation   clause\r\n\r\n\r\nnext'), 'Termination clause\n\nnext');
-    });
+    test(
+      'normalize collapses whitespace and rejoins hyphenated line breaks',
+      () {
+        expect(
+          TextChunker.normalize('Termi-\nnation   clause\r\n\r\n\r\nnext'),
+          'Termination clause\n\nnext',
+        );
+      },
+    );
 
     test('short text is one passage; tiny leftovers are dropped', () {
       const chunker = TextChunker();
-      expect(chunker.split('A short paragraph that is long enough to keep.'), hasLength(1));
+      expect(
+        chunker.split('A short paragraph that is long enough to keep.'),
+        hasLength(1),
+      );
       expect(chunker.split('12'), isEmpty);
     });
 
     test('long text splits under the limit with overlap, at sentence ends', () {
-      const chunker = TextChunker(maxChars: 200, overlapChars: 40, minChars: 10);
-      final text = List.generate(30, (i) => 'Sentence number $i is here.').join(' ');
+      const chunker = TextChunker(
+        maxChars: 200,
+        overlapChars: 40,
+        minChars: 10,
+      );
+      final text = List.generate(
+        30,
+        (i) => 'Sentence number $i is here.',
+      ).join(' ');
       final parts = chunker.split(text);
       expect(parts.length, greaterThan(3));
       for (final part in parts) {
@@ -39,7 +55,11 @@ void main() {
     });
 
     test('chunks keep their page and get unique ids', () {
-      const chunker = TextChunker(maxChars: 120, overlapChars: 20, minChars: 10);
+      const chunker = TextChunker(
+        maxChars: 120,
+        overlapChars: 20,
+        minChars: 10,
+      );
       final chunks = chunker.chunk(
         documentId: 'd1',
         documentTitle: 'Lease',

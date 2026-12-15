@@ -22,13 +22,16 @@ void main() {
       'The deposit is returned within thirty days.',
       'Pets need written consent from the landlord.',
     ];
-    await index.add(
-      [
-        for (var i = 0; i < texts.length; i++)
-          DocChunk(id: '$i', documentId: 'd', documentTitle: 'Lease', page: i + 1, text: texts[i]),
-      ],
-      await embedder.embedDocuments(texts),
-    );
+    await index.add([
+      for (var i = 0; i < texts.length; i++)
+        DocChunk(
+          id: '$i',
+          documentId: 'd',
+          documentTitle: 'Lease',
+          page: i + 1,
+          text: texts[i],
+        ),
+    ], await embedder.embedDocuments(texts));
   });
 
   test('emits sources, then tokens, then timings', () async {
@@ -48,12 +51,22 @@ void main() {
     expect(generator.prompts.single, contains('Rent is due on the fifth day'));
   });
 
-  test('answers "not found" without calling the model when nothing matches', () async {
-    final empty = AskQuestion(embedder: embedder, index: MemoryIndex(), generator: generator);
-    final events = await empty('When is rent due?').toList();
-    expect((events.first as AnswerSources).sources, isEmpty);
-    expect(events.whereType<AnswerToken>().single.text, PromptBuilder.notFound);
-    expect(generator.prompts, isEmpty);
-    expect((events.last as AnswerDone).firstToken, isNull);
-  });
+  test(
+    'answers "not found" without calling the model when nothing matches',
+    () async {
+      final empty = AskQuestion(
+        embedder: embedder,
+        index: MemoryIndex(),
+        generator: generator,
+      );
+      final events = await empty('When is rent due?').toList();
+      expect((events.first as AnswerSources).sources, isEmpty);
+      expect(
+        events.whereType<AnswerToken>().single.text,
+        PromptBuilder.notFound,
+      );
+      expect(generator.prompts, isEmpty);
+      expect((events.last as AnswerDone).firstToken, isNull);
+    },
+  );
 }

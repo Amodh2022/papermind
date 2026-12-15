@@ -21,10 +21,12 @@ class BenchmarkState extends Equatable {
 }
 
 class BenchmarkCubit extends Cubit<BenchmarkState> {
-  BenchmarkCubit({required BenchmarkRunner runner, required BenchmarkHistory history})
-    : _runner = runner,
-      _history = history,
-      super(const BenchmarkState());
+  BenchmarkCubit({
+    required BenchmarkRunner runner,
+    required BenchmarkHistory history,
+  }) : _runner = runner,
+       _history = history,
+       super(const BenchmarkState());
 
   final BenchmarkRunner _runner;
   final BenchmarkHistory _history;

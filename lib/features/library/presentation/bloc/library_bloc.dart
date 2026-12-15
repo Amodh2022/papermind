@@ -112,7 +112,9 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     on<LibraryScanRequested>(_onScan);
     on<LibraryFilesImported>(_onImport);
     on<LibraryDeleteRequested>(_onDelete);
-    on<LibraryMessageShown>((_, emit) => emit(state.copyWith(message: () => null)));
+    on<LibraryMessageShown>(
+      (_, emit) => emit(state.copyWith(message: () => null)),
+    );
   }
 
   final DocumentRepository _documents;
@@ -120,15 +122,31 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
   final ImportDocument _import;
   final DeleteDocument _delete;
 
-  Future<void> _onStarted(LibraryStarted event, Emitter<LibraryState> emit) async {
+  Future<void> _onStarted(
+    LibraryStarted event,
+    Emitter<LibraryState> emit,
+  ) async {
     try {
-      emit(state.copyWith(status: LibraryStatus.ready, documents: await _documents.all()));
+      emit(
+        state.copyWith(
+          status: LibraryStatus.ready,
+          documents: await _documents.all(),
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(status: LibraryStatus.failure, message: () => 'Could not load your library: $e'));
+      emit(
+        state.copyWith(
+          status: LibraryStatus.failure,
+          message: () => 'Could not load your library: $e',
+        ),
+      );
     }
   }
 
-  Future<void> _onPick(LibraryPickRequested event, Emitter<LibraryState> emit) async {
+  Future<void> _onPick(
+    LibraryPickRequested event,
+    Emitter<LibraryState> emit,
+  ) async {
     if (state.importing) return;
     try {
       final files = await _picker.pickFiles();
@@ -138,7 +156,10 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     }
   }
 
-  Future<void> _onScan(LibraryScanRequested event, Emitter<LibraryState> emit) async {
+  Future<void> _onScan(
+    LibraryScanRequested event,
+    Emitter<LibraryState> emit,
+  ) async {
     if (state.importing) return;
     try {
       final file = await _picker.scanWithCamera();
@@ -148,25 +169,37 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     }
   }
 
-  Future<void> _onImport(LibraryFilesImported event, Emitter<LibraryState> emit) async {
+  Future<void> _onImport(
+    LibraryFilesImported event,
+    Emitter<LibraryState> emit,
+  ) async {
     final failures = <String>[];
     var imported = 0;
     for (var i = 0; i < event.files.length; i++) {
       final file = event.files[i];
       final queued = event.files.length - i - 1;
-      emit(state.copyWith(
-        job: () => ImportJob(name: file.name, stage: ImportStage.copying, fraction: 0, queued: queued),
-      ));
+      emit(
+        state.copyWith(
+          job: () => ImportJob(
+            name: file.name,
+            stage: ImportStage.copying,
+            fraction: 0,
+            queued: queued,
+          ),
+        ),
+      );
       try {
         await for (final progress in _import(file)) {
-          emit(state.copyWith(
-            job: () => ImportJob(
-              name: file.name,
-              stage: progress.stage,
-              fraction: progress.fraction,
-              queued: queued,
+          emit(
+            state.copyWith(
+              job: () => ImportJob(
+                name: file.name,
+                stage: progress.stage,
+                fraction: progress.fraction,
+                queued: queued,
+              ),
             ),
-          ));
+          );
           final doc = progress.document;
           if (doc != null) {
             imported++;
@@ -185,12 +218,20 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     emit(state.copyWith(job: () => null, message: () => message));
   }
 
-  Future<void> _onDelete(LibraryDeleteRequested event, Emitter<LibraryState> emit) async {
+  Future<void> _onDelete(
+    LibraryDeleteRequested event,
+    Emitter<LibraryState> emit,
+  ) async {
     try {
       await _delete(event.documentId);
-      emit(state.copyWith(
-        documents: [for (final d in state.documents) if (d.id != event.documentId) d],
-      ));
+      emit(
+        state.copyWith(
+          documents: [
+            for (final d in state.documents)
+              if (d.id != event.documentId) d,
+          ],
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(message: () => 'Could not delete: $e'));
     }

@@ -78,7 +78,8 @@ class InMemoryDocumentRepository implements DocumentRepository {
   }
 
   @override
-  Future<String> importFile(String sourcePath, String documentId) async => '/stored/$documentId/$sourcePath';
+  Future<String> importFile(String sourcePath, String documentId) async =>
+      '/stored/$documentId/$sourcePath';
 
   @override
   Future<void> save(Document document) async => docs[document.id] = document;

@@ -10,31 +10,37 @@ import 'package:papermind/features/benchmark/domain/benchmark_result.dart';
 import '../../helpers/fakes.dart';
 
 void main() {
-  test('runner measures every stage, in order, with the live backend', () async {
-    final generator = FakeGenerator(tokens: ['a', 'b', 'c', 'd']);
-    final steps = <BenchmarkStep>[];
-    final runner = BenchmarkRunner(
-      native: FakeNativeBridge(),
-      embedder: FakeEmbedder(),
-      generator: generator,
-      llmLabel: () => 'Qwen3 0.6B',
-      dimension: 32,
-      searchCorpus: 500,
-    );
-    final r = await runner.run(onStep: steps.add);
+  test(
+    'runner measures every stage, in order, with the live backend',
+    () async {
+      final generator = FakeGenerator(tokens: ['a', 'b', 'c', 'd']);
+      final steps = <BenchmarkStep>[];
+      final runner = BenchmarkRunner(
+        native: FakeNativeBridge(),
+        embedder: FakeEmbedder(),
+        generator: generator,
+        llmLabel: () => 'Qwen3 0.6B',
+        dimension: 32,
+        searchCorpus: 500,
+      );
+      final r = await runner.run(onStep: steps.add);
 
-    expect(steps, BenchmarkStep.values);
-    expect(generator.unloads, 1, reason: 'load time is measured from cold');
-    expect(r.llm, 'Qwen3 0.6B');
-    expect(r.backend, 'GPU');
-    expect(r.device.model, 'Pixel 9');
-    expect(r.searchCorpus, 500);
-    expect(r.searchMs, greaterThanOrEqualTo(0));
-    expect(r.firstTokenMs, isNotNull);
-  });
+      expect(steps, BenchmarkStep.values);
+      expect(generator.unloads, 1, reason: 'load time is measured from cold');
+      expect(r.llm, 'Qwen3 0.6B');
+      expect(r.backend, 'GPU');
+      expect(r.device.model, 'Pixel 9');
+      expect(r.searchCorpus, 500);
+      expect(r.searchMs, greaterThanOrEqualTo(0));
+      expect(r.firstTokenMs, isNotNull);
+    },
+  );
 
   test('measureSearch returns a time for a real scan', () {
-    expect(BenchmarkRunner.measureSearch(dimension: 16, corpus: 200, queries: 3), greaterThanOrEqualTo(0));
+    expect(
+      BenchmarkRunner.measureSearch(dimension: 16, corpus: 200, queries: 3),
+      greaterThanOrEqualTo(0),
+    );
   });
 
   final result = BenchmarkResult(
@@ -67,7 +73,10 @@ void main() {
   test('history keeps the newest runs first and caps the list', () async {
     final dir = await Directory.systemTemp.createTemp('pm_bench');
     addTearDown(() => dir.delete(recursive: true));
-    final history = BenchmarkHistory(JsonFileStore(File('${dir.path}/b.json')), keep: 2);
+    final history = BenchmarkHistory(
+      JsonFileStore(File('${dir.path}/b.json')),
+      keep: 2,
+    );
     await history.add(result);
     await history.add(result);
     final newest = BenchmarkResult.fromJson({...result.toJson(), 'loadMs': 1});

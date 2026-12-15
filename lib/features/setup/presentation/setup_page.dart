@@ -7,7 +7,11 @@ import 'bloc/setup_cubit.dart';
 /// First run: pick a model and download it. This is the only time the app
 /// uses the network.
 class SetupPage extends StatelessWidget {
-  const SetupPage({required this.embedderSizeBytes, required this.onDone, super.key});
+  const SetupPage({
+    required this.embedderSizeBytes,
+    required this.onDone,
+    super.key,
+  });
 
   final int embedderSizeBytes;
   final VoidCallback onDone;
@@ -25,7 +29,11 @@ class SetupPage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(24),
               children: [
-                Icon(Icons.lock_outline, size: 48, color: theme.colorScheme.primary),
+                Icon(
+                  Icons.lock_outline,
+                  size: 48,
+                  color: theme.colorScheme.primary,
+                ),
                 const SizedBox(height: 16),
                 Text('PaperMind', style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 8),
@@ -35,7 +43,10 @@ class SetupPage extends StatelessWidget {
                   style: theme.textTheme.bodyLarge,
                 ),
                 const SizedBox(height: 24),
-                Text('Choose a language model', style: theme.textTheme.titleMedium),
+                Text(
+                  'Choose a language model',
+                  style: theme.textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 RadioGroup<String>(
                   groupValue: state.selectedId,
@@ -73,11 +84,18 @@ class SetupPage extends StatelessWidget {
                   FilledButton.icon(
                     onPressed: cubit.start,
                     icon: const Icon(Icons.download),
-                    label: Text(state.phase == SetupPhase.failure ? 'Try again' : 'Download and start'),
+                    label: Text(
+                      state.phase == SetupPhase.failure
+                          ? 'Try again'
+                          : 'Download and start',
+                    ),
                   ),
                 if (state.error != null) ...[
                   const SizedBox(height: 12),
-                  Text(state.error!, style: TextStyle(color: theme.colorScheme.error)),
+                  Text(
+                    state.error!,
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
                 ],
               ],
             ),

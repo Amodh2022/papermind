@@ -12,7 +12,11 @@ import 'home_shell.dart';
 import 'theme.dart';
 
 class PaperMindApp extends StatefulWidget {
-  const PaperMindApp({required this.deps, required this.modelsReady, super.key});
+  const PaperMindApp({
+    required this.deps,
+    required this.modelsReady,
+    super.key,
+  });
 
   final AppDependencies deps;
 
@@ -45,12 +49,21 @@ class _PaperMindAppState extends State<PaperMindApp> {
                     deleteDocument: d.deleteDocument,
                   )..add(const LibraryStarted()),
                 ),
-                BlocProvider(create: (_) => ChatBloc(askQuestion: d.askQuestion)),
                 BlocProvider(
-                  create: (_) => BenchmarkCubit(runner: d.benchmarkRunner, history: d.benchmarkHistory)..load(),
+                  create: (_) => ChatBloc(askQuestion: d.askQuestion),
                 ),
                 BlocProvider(
-                  create: (_) => SettingsCubit(settings: d.settings, models: d.models, generator: d.generator),
+                  create: (_) => BenchmarkCubit(
+                    runner: d.benchmarkRunner,
+                    history: d.benchmarkHistory,
+                  )..load(),
+                ),
+                BlocProvider(
+                  create: (_) => SettingsCubit(
+                    settings: d.settings,
+                    models: d.models,
+                    generator: d.generator,
+                  ),
                 ),
               ],
               child: const HomeShell(),

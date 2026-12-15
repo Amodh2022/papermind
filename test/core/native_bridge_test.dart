@@ -6,7 +6,8 @@ import 'package:papermind/core/native/native_bridge.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel(MethodChannelNativeBridge.channelName);
-  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final bridge = MethodChannelNativeBridge();
 
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
@@ -25,24 +26,34 @@ void main() {
   test('platform errors become NativeBridgeException', () async {
     messenger.setMockMethodCallHandler(
       channel,
-      (_) async => throw PlatformException(code: 'ocr_failed', message: 'blurry'),
+      (_) async =>
+          throw PlatformException(code: 'ocr_failed', message: 'blurry'),
     );
     expect(
       () => bridge.recognizeText('/x.png'),
-      throwsA(isA<NativeBridgeException>().having((e) => e.code, 'code', 'ocr_failed')),
+      throwsA(
+        isA<NativeBridgeException>().having(
+          (e) => e.code,
+          'code',
+          'ocr_failed',
+        ),
+      ),
     );
   });
 
   test('deviceProfile parses what the platform sends', () async {
-    messenger.setMockMethodCallHandler(channel, (_) async => {
-      'model': 'Pixel 9',
-      'manufacturer': 'Google',
-      'os': 'Android 16 (API 36)',
-      'cpuCores': 8,
-      'totalRamBytes': 12 * (1 << 30),
-      'thermalState': 'nominal',
-      'lowPowerMode': false,
-    });
+    messenger.setMockMethodCallHandler(
+      channel,
+      (_) async => {
+        'model': 'Pixel 9',
+        'manufacturer': 'Google',
+        'os': 'Android 16 (API 36)',
+        'cpuCores': 8,
+        'totalRamBytes': 12 * (1 << 30),
+        'thermalState': 'nominal',
+        'lowPowerMode': false,
+      },
+    );
     final profile = await bridge.deviceProfile();
     expect(profile.displayName, 'Google Pixel 9');
     expect(profile.ramLabel, '12.0 GB RAM');

@@ -6,9 +6,12 @@ import 'entities.dart';
 /// Boundaries prefer paragraph breaks, then sentence ends, then spaces, and
 /// only cut a word when a single word is longer than [maxChars].
 class TextChunker {
-  const TextChunker({this.maxChars = 900, this.overlapChars = 150, this.minChars = 40})
-    : assert(maxChars > 0),
-      assert(overlapChars >= 0 && overlapChars < maxChars);
+  const TextChunker({
+    this.maxChars = 900,
+    this.overlapChars = 150,
+    this.minChars = 40,
+  }) : assert(maxChars > 0),
+       assert(overlapChars >= 0 && overlapChars < maxChars);
 
   /// About 225 tokens: well inside EmbeddingGemma 2's 1024-token limit, and
   /// small enough that four passages fit a small model's context.
@@ -74,7 +77,10 @@ class TextChunker {
       // passage at a word.
       var next = end - overlapChars;
       if (next <= start) next = end;
-      while (next < end && next > 0 && text[next - 1] != ' ' && text[next - 1] != '\n') {
+      while (next < end &&
+          next > 0 &&
+          text[next - 1] != ' ' &&
+          text[next - 1] != '\n') {
         next++;
       }
       start = next;

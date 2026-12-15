@@ -35,7 +35,11 @@ abstract interface class TextExtractor {
 
 /// A file the user chose to import.
 class PickedFile {
-  const PickedFile({required this.path, required this.name, required this.kind});
+  const PickedFile({
+    required this.path,
+    required this.name,
+    required this.kind,
+  });
 
   final String path;
   final String name;

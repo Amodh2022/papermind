@@ -35,13 +35,16 @@ class PromptBuilder {
     final buffer = StringBuffer()
       ..writeln('Answer the question using only the context below.')
       ..writeln('Cite the passages you use like [1] or [2].')
-      ..writeln('If the context does not contain the answer, reply exactly: $notFound')
+      ..writeln(
+        'If the context does not contain the answer, reply exactly: $notFound',
+      )
       ..writeln()
       ..writeln('Context:');
     for (var i = 0; i < sources.length; i++) {
       final c = sources[i].chunk;
       var text = c.text;
-      if (text.length > maxContextChars) text = text.substring(0, maxContextChars);
+      if (text.length > maxContextChars)
+        text = text.substring(0, maxContextChars);
       buffer
         ..writeln('[${i + 1}] (${c.documentTitle}, page ${c.page})')
         ..writeln(text)

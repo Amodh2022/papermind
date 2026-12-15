@@ -80,7 +80,9 @@ class AskQuestion {
     }
 
     Duration? firstToken;
-    await for (final token in _generator.generate(_prompt.build(question, sources))) {
+    await for (final token in _generator.generate(
+      _prompt.build(question, sources),
+    )) {
       if (token.isEmpty) continue;
       firstToken ??= clock.elapsed;
       yield AnswerToken(token);

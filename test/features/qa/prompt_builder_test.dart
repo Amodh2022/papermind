@@ -3,7 +3,13 @@ import 'package:papermind/features/library/domain/entities.dart';
 import 'package:papermind/features/qa/domain/prompt_builder.dart';
 
 ScoredChunk hit(String text, double score, {int page = 1}) => ScoredChunk(
-  DocChunk(id: text, documentId: 'd', documentTitle: 'Lease', page: page, text: text),
+  DocChunk(
+    id: text,
+    documentId: 'd',
+    documentTitle: 'Lease',
+    page: page,
+    text: text,
+  ),
   score,
 );
 
@@ -24,14 +30,23 @@ void main() {
     expect(builder.select([hit('x' * 500, 0.9)]), hasLength(1));
   });
 
-  test('build numbers sources with title and page, and ends on the question', () {
-    final prompt = builder.build('  When is rent due? ', [
-      hit('Rent is due on the fifth.', 0.9, page: 3),
-      hit('Deposit is two months.', 0.8, page: 4),
-    ]);
-    expect(prompt, contains('[1] (Lease, page 3)\nRent is due on the fifth.'));
-    expect(prompt, contains('[2] (Lease, page 4)'));
-    expect(prompt, contains(PromptBuilder.notFound));
-    expect(prompt.trimRight(), endsWith('Question: When is rent due?\nAnswer:'));
-  });
+  test(
+    'build numbers sources with title and page, and ends on the question',
+    () {
+      final prompt = builder.build('  When is rent due? ', [
+        hit('Rent is due on the fifth.', 0.9, page: 3),
+        hit('Deposit is two months.', 0.8, page: 4),
+      ]);
+      expect(
+        prompt,
+        contains('[1] (Lease, page 3)\nRent is due on the fifth.'),
+      );
+      expect(prompt, contains('[2] (Lease, page 4)'));
+      expect(prompt, contains(PromptBuilder.notFound));
+      expect(
+        prompt.trimRight(),
+        endsWith('Question: When is rent due?\nAnswer:'),
+      );
+    },
+  );
 }

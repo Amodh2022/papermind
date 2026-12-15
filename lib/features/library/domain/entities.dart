@@ -58,7 +58,11 @@ class Document extends Equatable {
 
 /// The text of one page, and whether it was read by OCR.
 class PageText extends Equatable {
-  const PageText({required this.page, required this.text, this.fromOcr = false});
+  const PageText({
+    required this.page,
+    required this.text,
+    this.fromOcr = false,
+  });
 
   /// 1-based page number.
   final int page;

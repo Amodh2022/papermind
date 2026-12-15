@@ -61,19 +61,21 @@ class ImportDocument {
     // Pages arrive one by one; forward them as progress events while the
     // extraction runs.
     final pageProgress = StreamController<ImportProgress>();
-    final extraction = _extractor
-        .extract(
-          storedPath,
-          file.kind,
-          onPage: (done, total) => pageProgress.add(
-            ImportProgress(
-              ImportStage.reading,
-              _copyEnd + (_readEnd - _copyEnd) * done / (total == 0 ? 1 : total),
-            ),
-          ),
-        )
-        .whenComplete(pageProgress.close)
-      ..ignore(); // Errors are rethrown by the await below.
+    final extraction =
+        _extractor
+            .extract(
+              storedPath,
+              file.kind,
+              onPage: (done, total) => pageProgress.add(
+                ImportProgress(
+                  ImportStage.reading,
+                  _copyEnd +
+                      (_readEnd - _copyEnd) * done / (total == 0 ? 1 : total),
+                ),
+              ),
+            )
+            .whenComplete(pageProgress.close)
+          ..ignore(); // Errors are rethrown by the await below.
     yield* pageProgress.stream;
     final List<PageText> pages;
     try {
@@ -83,7 +85,11 @@ class ImportDocument {
       rethrow;
     }
 
-    final chunks = _chunker.chunk(documentId: id, documentTitle: title, pages: pages);
+    final chunks = _chunker.chunk(
+      documentId: id,
+      documentTitle: title,
+      pages: pages,
+    );
     if (chunks.isEmpty) {
       await _documents.delete(id);
       throw const ImportException(

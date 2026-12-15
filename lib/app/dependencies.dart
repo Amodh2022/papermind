@@ -54,7 +54,9 @@ class AppDependencies {
 
   static Future<AppDependencies> create() async {
     final support = await getApplicationSupportDirectory();
-    final temp = Directory(p.join((await getTemporaryDirectory()).path, 'papermind'));
+    final temp = Directory(
+      p.join((await getTemporaryDirectory()).path, 'papermind'),
+    );
     final root = Directory(p.join(support.path, 'papermind'));
 
     final settings = SettingsRepository(
@@ -69,7 +71,9 @@ class AppDependencies {
       backend: () => settings.current.backend,
     );
     // A newly activated model must not be served by the old loaded one.
-    final models = EdgeAiModelManager(onLlmChanged: () => unawaited(generator.unload()));
+    final models = EdgeAiModelManager(
+      onLlmChanged: () => unawaited(generator.unload()),
+    );
     final embedder = EdgeAiTextEmbedder();
     final documents = JsonDocumentRepository(root);
     final index = FileVectorIndex(
@@ -93,17 +97,26 @@ class AppDependencies {
         embedder: embedder,
       ),
       deleteDocument: DeleteDocument(documents, index),
-      askQuestion: AskQuestion(embedder: embedder, index: index, generator: generator),
+      askQuestion: AskQuestion(
+        embedder: embedder,
+        index: index,
+        generator: generator,
+      ),
       benchmarkRunner: BenchmarkRunner(
         native: native,
         embedder: embedder,
         generator: generator,
         llmLabel: () => models.llmOptions
-            .firstWhere((o) => o.id == settings.current.llmId, orElse: () => models.llmOptions.first)
+            .firstWhere(
+              (o) => o.id == settings.current.llmId,
+              orElse: () => models.llmOptions.first,
+            )
             .label,
         dimension: PaperMindCatalog.embedder.dimension,
       ),
-      benchmarkHistory: BenchmarkHistory(JsonFileStore(File(p.join(root.path, 'benchmarks.json')))),
+      benchmarkHistory: BenchmarkHistory(
+        JsonFileStore(File(p.join(root.path, 'benchmarks.json'))),
+      ),
     );
   }
 

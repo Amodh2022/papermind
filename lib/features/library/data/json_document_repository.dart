@@ -9,7 +9,8 @@ import '../domain/library_contracts.dart';
 /// Keeps document metadata in `documents.json` and each original file in
 /// `files/<id>/`, under the app's private documents directory.
 class JsonDocumentRepository implements DocumentRepository {
-  JsonDocumentRepository(this.root) : _store = JsonFileStore(File(p.join(root.path, 'documents.json')));
+  JsonDocumentRepository(this.root)
+    : _store = JsonFileStore(File(p.join(root.path, 'documents.json')));
 
   final Directory root;
   final JsonFileStore _store;
