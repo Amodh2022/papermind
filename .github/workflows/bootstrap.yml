@@ -1,0 +1,28 @@
+name: Bootstrap platform folders
+on:
+  push:
+    branches: [bootstrap]
+permissions:
+  contents: write
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter --version
+      - name: Generate android and ios with flutter create
+        run: |
+          cd "$RUNNER_TEMP"
+          flutter create --platforms=android,ios --org dev.amodh --project-name papermind -a kotlin -i swift gen
+          cp -R gen/android gen/ios gen/.metadata "$GITHUB_WORKSPACE"/
+          flutter --version --machine > "$GITHUB_WORKSPACE/.flutter-version.json"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: generate android and ios folders with flutter create"
+          git push
