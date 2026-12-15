@@ -1,0 +1,49 @@
+name: papermind
+description: "Ask your PDFs and scans anything, fully offline: an on-device LLM with retrieval-augmented generation, built with Flutter."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  # flutter_edge_ai needs 3.47+, pdfrx 3.7 needs 3.50+.
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+  # State management (BLoC) and value equality for states and entities.
+  flutter_bloc: ^9.1.0
+  equatable: '>=2.0.5 <4.0.0'
+
+  # On-device AI: the engine-agnostic core plus the LiteRT-LM runtime, which
+  # also provides the LiteRT embedding backend used for retrieval.
+  flutter_edge_ai: ^2.9.3
+  flutter_edge_ai_litertlm: ^1.24.1
+
+  # PDF text extraction and page rendering (PDFium), and PNG encoding of
+  # rendered pages so scanned pages can be sent to native OCR.
+  pdfrx: ^3.7.0
+  image: ^4.3.0
+
+  # Picking documents and capturing scans.
+  file_picker: ^13.0.0
+  image_picker: ^1.2.0
+
+  path: ^1.9.0
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+
+flutter:
+  # LiteRT-LM is linked through CocoaPods on iOS; keep Swift Package Manager
+  # off so the Podfile below stays the single source of iOS native setup.
+  config:
+    enable-swift-package-manager: false
+  uses-material-design: true
