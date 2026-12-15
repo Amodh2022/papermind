@@ -56,7 +56,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       await _models.installLlm(
         id,
         onProgress: (p) {
-          if (!isClosed)
+          if (!isClosed) {
             emit(
               SettingsState(
                 settings: state.settings,
@@ -64,6 +64,7 @@ class SettingsCubit extends Cubit<SettingsState> {
                 percent: p,
               ),
             );
+          }
         },
       );
       final next = state.settings.copyWith(llmId: id);

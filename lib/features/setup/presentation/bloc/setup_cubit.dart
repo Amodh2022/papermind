@@ -97,7 +97,8 @@ class SetupCubit extends Cubit<SetupState> {
   }
 
   void _progress(SetupPhase phase, int percent) {
-    if (!isClosed && state.phase == phase)
+    if (!isClosed && state.phase == phase) {
       emit(state.copyWith(percent: percent));
+    }
   }
 }

@@ -12,8 +12,8 @@ Future<void> main() async {
   // LiteRT-LM runs both the language model and EmbeddingGemma. No Hugging
   // Face token: every model PaperMind offers is ungated.
   await FlutterEdgeAi.initialize(
-    inferenceEngines: [LiteRtLmEngine()],
-    embeddingBackends: [LiteRtEmbeddingBackend()],
+    inferenceEngines: [const LiteRtLmEngine()],
+    embeddingBackends: [const LiteRtEmbeddingBackend()],
   );
   final deps = await AppDependencies.create();
   final ready = await deps.restoreModels();

@@ -39,4 +39,8 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
+      # The memory entitlements need a signing team, so the unsigned CI build
+      # drops them. Release builds keep them.
+      - name: Drop entitlements for the unsigned build
+        run: sed -i '' '/CODE_SIGN_ENTITLEMENTS/d' ios/Runner.xcodeproj/project.pbxproj
       - run: flutter build ios --debug --no-codesign

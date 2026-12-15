@@ -41,7 +41,7 @@ class AnswerStats extends Equatable {
       if (firstToken != null)
         'first word ${(firstToken!.inMilliseconds / 1000).toStringAsFixed(1)} s',
       'total ${(total.inMilliseconds / 1000).toStringAsFixed(1)} s',
-      if (backend != null) backend!,
+      ?backend,
     ];
     return parts.join(' · ');
   }
@@ -144,8 +144,9 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
             );
         }
       }
-      if (!turn.done)
+      if (!turn.done) {
         put(turn.copyWith(error: 'The model stopped without finishing.'));
+      }
     } catch (e) {
       put(turn.copyWith(error: 'Something went wrong: $e'));
     }

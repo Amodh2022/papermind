@@ -43,8 +43,9 @@ class PromptBuilder {
     for (var i = 0; i < sources.length; i++) {
       final c = sources[i].chunk;
       var text = c.text;
-      if (text.length > maxContextChars)
+      if (text.length > maxContextChars) {
         text = text.substring(0, maxContextChars);
+      }
       buffer
         ..writeln('[${i + 1}] (${c.documentTitle}, page ${c.page})')
         ..writeln(text)

@@ -29,7 +29,7 @@ class TextChunker {
   static String normalize(String text) {
     return text
         .replaceAll('\r\n', '\n')
-        .replaceAll(RegExp(r'(\w)-\n(\w)'), r'$1$2')
+        .replaceAllMapped(RegExp(r'(\w)-\n(\w)'), (m) => '${m[1]}${m[2]}')
         .replaceAll(_spaces, ' ')
         .replaceAll(RegExp(r' ?\n ?'), '\n')
         .replaceAll(_blankLines, '\n\n')
